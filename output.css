@@ -8,6 +8,7 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-700: oklch(50.5% 0.213 27.518);
     --color-orange-200: oklch(90.1% 0.076 70.697);
     --color-orange-300: oklch(83.7% 0.128 66.29);
     --color-orange-400: oklch(75% 0.183 55.934);
@@ -27,6 +28,7 @@
     --color-stone-800: oklch(26.8% 0.007 34.298);
     --color-white: #fff;
     --spacing: 0.25rem;
+    --container-xl: 36rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
     --text-xl: 1.25rem;
@@ -34,6 +36,8 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
     --text-7xl: 4.5rem;
@@ -227,6 +231,9 @@
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
   }
+  .mt-10 {
+    margin-top: calc(var(--spacing) * 10);
+  }
   .mt-14 {
     margin-top: calc(var(--spacing) * 14);
   }
@@ -244,6 +251,12 @@
   }
   .mr-\[40px\] {
     margin-right: 40px;
+  }
+  .mr-\[75px\] {
+    margin-right: 75px;
+  }
+  .mr-\[200px\] {
+    margin-right: 200px;
   }
   .mb-10 {
     margin-bottom: calc(var(--spacing) * 10);
@@ -280,6 +293,9 @@
   }
   .inline-block {
     display: inline-block;
+  }
+  .h-\[500px\] {
+    height: 500px;
   }
   .h-\[750px\] {
     height: 750px;
@@ -323,6 +339,12 @@
   .max-w-\[900px\] {
     max-width: 900px;
   }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .flex-1 {
+    flex: 1;
+  }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -344,6 +366,9 @@
   .items-center {
     align-items: center;
   }
+  .justify-around {
+    justify-content: space-around;
+  }
   .justify-between {
     justify-content: space-between;
   }
@@ -362,6 +387,14 @@
   }
   .rounded-full {
     border-radius: calc(infinity * 1px);
+  }
+  .rounded-l-full {
+    border-top-left-radius: calc(infinity * 1px);
+    border-bottom-left-radius: calc(infinity * 1px);
+  }
+  .rounded-r-full {
+    border-top-right-radius: calc(infinity * 1px);
+    border-bottom-right-radius: calc(infinity * 1px);
   }
   .bg-amber-600 {
     background-color: var(--color-amber-600);
@@ -398,6 +431,9 @@
   }
   .p-8 {
     padding: calc(var(--spacing) * 8);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
   }
   .px-8 {
     padding-inline: calc(var(--spacing) * 8);
@@ -438,6 +474,9 @@
   .pt-14 {
     padding-top: calc(var(--spacing) * 14);
   }
+  .pt-\[70px\] {
+    padding-top: 70px;
+  }
   .pt-\[200px\] {
     padding-top: 200px;
   }
@@ -465,6 +504,9 @@
   .text-center {
     text-align: center;
   }
+  .text-end {
+    text-align: end;
+  }
   .text-left {
     text-align: left;
   }
@@ -478,6 +520,10 @@
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
   }
   .text-5xl {
     font-size: var(--text-5xl);
@@ -505,6 +551,9 @@
   .text-orange-300 {
     color: var(--color-orange-300);
   }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
   .text-stone-50 {
     color: var(--color-stone-50);
   }
@@ -523,10 +572,22 @@
   .opacity-90 {
     opacity: 90%;
   }
+  .outline-none {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
   .text-shadow-amber-50 {
     --tw-text-shadow-color: oklch(98.7% 0.022 95.277);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-text-shadow-color: color-mix(in oklab, var(--color-amber-50) var(--tw-text-shadow-alpha), transparent);
+    }
+  }
+  .hover\:border-1 {
+    &:hover {
+      @media (hover: hover) {
+        border-style: var(--tw-border-style);
+        border-width: 1px;
+      }
     }
   }
   .hover\:border-2 {
@@ -569,6 +630,13 @@
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-stone-100);
+      }
+    }
+  }
+  .hover\:bg-stone-600 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-stone-600);
       }
     }
   }
