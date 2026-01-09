@@ -8,24 +8,40 @@
   </head>
   <body class="bg-stone-200 text-stone-500">
     <section class="bg-[url('./images/bg-hero.jpg')] bg-cover">
-      <header class="container mx-auto mb-[250px]">
-        <div class="flex justify-between">
-          <div class="pt-10">
-            <a href="/"><img src="./images/logo.png" alt="" /> </a>
-          </div>
-          <div class="space-x-10 mt-[70px]">
-            <a class="hover:underline hover:text-stone-700" href="#">HOME</a>
-            <a class="hover:underline hover:text-stone-700" href="#">MENU</a>
-            <a class="hover:underline hover:text-stone-700" href="#"
-              >OUR STORY</a
-            >
-            <a class="hover:underline hover:text-stone-700" href="#"
-              >CONTACT US</a
-            >
+      <header class="container mx-auto">
+        <div class="flex items-center justify-between py-8">
+          <a href="/" class="shrink-0">
+            <img src="./images/logo.png" alt="" />
+          </a>
+
+          <div class="flex items-center gap-10">
+            <nav class="flex items-center gap-10">
+              <a class="hover:underline hover:text-stone-700" href="#">HOME</a>
+              <a class="hover:underline hover:text-stone-700" href="#">MENU</a>
+              <a class="hover:underline hover:text-stone-700" href="#"
+                >OUR STORY</a
+              >
+              <a class="hover:underline hover:text-stone-700" href="#"
+                >CONTACT US</a
+              >
+            </nav>
+            <form class="flex items-center rounded-full bg-stone-300 px-3 py-2">
+              <input
+                type="search"
+                placeholder="Search"
+                class="w-44 bg-transparent outline-none"
+              />
+              <button type="submit" class="ml-2 rounded-full p-2">
+                <svg class="h-5 w-5 fill-current text-stone-700">
+                  <use href="./images/icons.svg#icon-search"></use>
+                </svg>
+              </button>
+            </form>
           </div>
         </div>
       </header>
-      <section class="container ml-[100px] h-[770px]">
+
+      <section class="container ml-[100px] h-[770px] mt-[200px]">
         <div class="flex flex-col">
           <h2 class="mb-[35px] font-bold text-7xl text-orange-300">
             IT´S TIME<br />
